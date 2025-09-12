@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Инструкция по использованию FastFixerPlugin</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #fafafa;
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #2980b9;
+            margin-top: 30px;
+            border-left: 5px solid #3498db;
+            padding-left: 10px;
+        }
+        .step {
+            background: #ecf0f1;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #27ae60;
+        }
+        .warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .success {
+            color: #27ae60;
+            font-weight: bold;
+        }
+        .danger {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        .btn {
+            display: inline-block;
+            padding: 8px 16px;
+            margin: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            background: #f8f9fa;
+            font-weight: bold;
+        }
+        .checklist {
+            margin: 20px 0;
+        }
+        .checklist-item {
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+        }
+        .checklist-item.done {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+        }
+        .checklist-item.pending {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+        }
+        .checkmark {
+            font-size: 24px;
+            margin-right: 10px;
+        }
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            color: #7f8c8d;
+        }
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: Consolas, Monaco, 'Andale Mono', monospace;
+        }
+        .image-container {
+            text-align: center;
+            margin: 20px 0;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .image-container img {
+            width: 50%;
+            height: auto;
+        }
+        .image-caption {
+            font-style: italic;
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 10px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <h1>📄 Инструкция по использованию программы FastFixerPlugin</h1>
+    
+    <div class="warning">
+        <strong>Цель программы:</strong> Устранение проблем с плагином <code>PrintFiscalV9</code> в системе iikoRMS, отключение политики блокировки скачанных файлов и перезагрузка ПК после обновления.
+    </div>
+
+    <div class="image-container">
+        <img src="https://github.com/matveyWRF/FastFixPlugin.Doc/blob/main/627594ad-65f1-4b08-b290-a29e07b8a849_image.png?raw=true" alt="Интерфейс программы FastFixerPlugin" >
+        <div class="image-caption">Скриншот интерфейса программы FastFixerPlugin</div>
+    </div>
+
+    <h2>⚠️ Важно перед запуском</h2>
+    <ul>
+        <li><strong>Запускайте программу от имени администратора.</strong> Если вы не видите запрос UAC (окно "Проверка безопасности Windows") — не используйте программу.</li>
+        <li><strong>Не закрывайте программу до полного завершения процесса.</strong> Особенно важно при обновлении плагина или перезагрузке.</li>
+        <li><strong>Перед запуском убедитесь</strong>, что:
+            <ul>
+                <li>Система iiko работает стабильно</li>
+                <li>На компьютере установлены все необходимые компоненты (например, .NET Framework 4.8)</li>
+            </ul>
+        </li>
+    </ul>
+
+    <h2>🔧 Как пользоваться программой</h2>
+
+    <div class="step">
+        <h3>✅ Шаг 1: Отключить политику блокировки файлов</h3>
+        <p>Нажмите кнопку <strong>«Отключить (OFF)»</strong></p>
+        <p>👉 Это нужно, чтобы система <strong>не помечала</strong> файлы из интернета как заблокированные. Без этого обновление может не сработать.</p>
+        <p><strong>Ожидаемый результат:</strong> Кнопка станет зелёной, под ней появится сообщение: <span class="success">"Политика блокировки скачанных файлов: ОТКЛЮЧЕНА"</span></p>
+    </div>
+
+    <div class="step">
+        <h3>✅ Шаг 2: Исправить плагин (обновить)</h3>
+        <p>Нажмите кнопку <strong>«Исправить плагин»</strong></p>
+        <p>👉 Что делает программа:</p>
+        <ol>
+            <li>Останавливает процесс <code>iikoFront.Net</code></li>
+            <li>Скачивает последнюю версию плагина с сервера</li>
+            <li>Заменяет старые файлы на новые</li>
+            <li>Проверяет совпадение версий</li>
+        </ol>
+        <p><strong>📌 Ожидаемый результат:</strong></p>
+        <ul>
+            <li>В логах появляется сообщение: <span class="success">"Обновление успешно установлено!"</span></li>
+            <li>Внизу окна — <span class="success">зелёная галочка</span>:<br> ✔️ Версии совпадают. Обновление не требуется.</li>
+        </ul>
+    </div>
+
+    <div class="step">
+        <h3>✅ Шаг 3: Перезагрузить ПК</h3>
+        <p>Нажмите кнопку <strong>«Перезагрузить ПК»</strong></p>
+        <p>👉 Это обязательный шаг! Без перезагрузки изменения <strong>не применятся</strong>.</p>
+        <p>Программа подождёт 3 секунды, затем начнёт перезагрузку.</p>
+        <p class="warning"><strong>⚠️ Важно:</strong> Никаких других операций не выполняйте во время перезагрузки. После перезагрузки откройте iikoRMS и проверьте работу плагина.</p>
+    </div>
+
+    <h2>🛠 Дополнительные кнопки</h2>
+    <table border="1" cellpadding="10" style="width:100%; border-collapse: collapse;">
+        <tr>
+            <th>Кнопка</th>
+            <th>Что делает</th>
+        </tr>
+        <tr>
+            <td class="btn">Kill iiko</td>
+            <td>Останавливает процесс <code>iikoFront.Net</code>. Используется, если он мешает обновлению.</td>
+        </tr>
+        <tr>
+            <td class="btn">Отключить (OFF)</td>
+            <td>Отключает политику блокировки файлов. Обязательно перед обновлением.</td>
+        </tr>
+        <tr>
+            <td class="btn">Исправить плагин</td>
+            <td>Скачивает и устанавливает новую версию плагина.</td>
+        </tr>
+        <tr>
+            <td class="btn">Перезагрузить ПК</td>
+            <td>Перезагружает компьютер. Требуется после установки.</td>
+        </tr>
+    </table>
+
+    <h2>🟢 Как понять, что всё сделано правильно?</h2>
+    <div class="checklist">
+        <div class="checklist-item done">
+            <span class="checkmark">✅</span> <strong>Политика блокировки</strong> — <span class="success">отключена</span> (красная кнопка → зелёная)
+        </div>
+        <div class="checklist-item done">
+            <span class="checkmark">✅</span> <strong>Версии плагина совпадают</strong> (внизу — зелёная галочка)
+        </div>
+        <div class="checklist-item done">
+            <span class="checkmark">✅</span> <strong>Нажата кнопка «Перезагрузить ПК»</strong>
+        </div>
+    </div>
+    <p><strong>После перезагрузки плагин должен работать корректно.</strong></p>
+
+    <h2>❌ Что делать, если не получается?</h2>
+    <table border="1" cellpadding="10" style="width:100%; border-collapse: collapse;">
+        <tr>
+            <th>Проблема</th>
+            <th>Решение</th>
+        </tr>
+        <tr>
+            <td>Ошибка при запуске</td>
+            <td>Запустите программу от имени администратора (правый клик → «Запуск от имени администратора»)</td>
+        </tr>
+        <tr>
+            <td>Не отключается политика</td>
+            <td>Проверьте, не настроена ли групповая политика (GPO) — она может переопределять локальные настройки</td>
+        </tr>
+        <tr>
+            <td>Не обновляется плагин</td>
+            <td>Проверьте интернет-соединение и доступность ссылок: <code>https://plugin.wrf.su</code></td>
+        </tr>
+        <tr>
+            <td>После перезагрузки не работает</td>
+            <td>Убедитесь, что iiko запущена, и попробуйте перезапустить её</td>
+        </tr>
+    </table>
+
+    <h2>📌 Рекомендации</h2>
+    <ul>
+        <li><strong>Не запускайте программу повторно</strong>, пока не завершится предыдущая работа</li>
+        <li><strong>Сохраняйте данные</strong> перед обновлением</li>
+        <li><strong>Работайте только во вне сервисное время</strong>, чтобы не повлиять на бизнес-процессы</li>
+    </ul>
+
+    <footer>
+        <p>💡 Эта программа разработана специально для быстрого устранения ошибок с плагином <code>PrintFiscalV9</code>. Не используйте её для других целей.</p>
+        <p><strong>© 2025 WRF — FastFixerPlugin</strong></p>
+    </footer>
+</body>
+</html>
